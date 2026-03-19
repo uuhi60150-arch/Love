@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيدية خاصة بحبيبتي</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts للخطوط العربية والرومانسية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: rtl;
+            padding: 15px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2), 0 0 0 2px #fff inset;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px 25px;
+            text-align: center;
+            border: 2px solid #ffffff88;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 25px 50px rgba(231, 76, 110, 0.3);
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #b1405a;
+            text-shadow: 3px 3px 0 #ffe0e5;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .arabic-name {
+            font-size: 2rem;
+            color: #962d4c;
+            margin-bottom: 25px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #962d4c, #d66d82);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .heart-icon {
+            font-size: 5rem;
+            color: #e84342;
+            filter: drop-shadow(0 10px 8px #ffb6b6);
+            animation: heartbeat 1.5s ease-in-out infinite both;
+            margin: 15px 0;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        .message {
+            background: #ffffffc9;
+            border-radius: 70px 20px 70px 20px;
+            padding: 30px 20px;
+            margin: 30px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #4a1e2c;
+            box-shadow: 0 10px 20px #ffb6c1;
+            border: 2px dashed #f06292;
+            line-height: 1.7;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.4s;
+        }
+
+        .message i {
+            color: #e84342;
+            margin: 0 10px;
+        }
+
+        .btn-surprise {
+            background: linear-gradient(135deg, #e84342, #c0396b);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 18px 35px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #831d3a, 0 12px 25px #d64f6e;
+            transition: 0.1s ease;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 350px;
+            border: 2px solid #fff9;
+        }
+
+        .btn-surprise:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #831d3a, 0 12px 25px #d64f6e;
+        }
+
+        .btn-surprise i {
+            margin-left: 12px;
+        }
+
+        .surprise-box {
+            background: #fff2f4;
+            border-radius: 50px 10px 50px 10px;
+            padding: 25px;
+            margin: 30px 0 10px;
+            font-size: 1.5rem;
+            color: #a13558;
+            border: 3px solid #f9a8b8;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: none;
+            box-shadow: 0 15px 30px #f194aa;
+        }
+
+        .surprise-box.show {
+            opacity: 1;
+            transform: scale(1);
+            display: block;
+        }
+
+        .surprise-box p {
+            margin-bottom: 15px;
+        }
+
+        .surprise-box i.fa-heart {
+            color: #e84342;
+            font-size: 2.5rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%,100%{ transform: translateY(0); }
+            50%{ transform: translateY(-15px); }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-hearts i {
+            position: absolute;
+            color: rgba(255, 120, 150, 0.4);
+            font-size: 24px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 10 قلوب عائمة عشوائية */
+        .floating-hearts i:nth-child(1) { left: 10%; animation-duration: 8s; font-size: 40px; }
+        .floating-hearts i:nth-child(2) { left: 30%; animation-duration: 10s; font-size: 55px; }
+        .floating-hearts i:nth-child(3) { left: 50%; animation-duration: 7s; font-size: 30px; }
+        .floating-hearts i:nth-child(4) { left: 70%; animation-duration: 12s; font-size: 45px; }
+        .floating-hearts i:nth-child(5) { left: 90%; animation-duration: 9s; font-size: 50px; }
+        .floating-hearts i:nth-child(6) { left: 20%; animation-duration: 11s; font-size: 35px; }
+        .floating-hearts i:nth-child(7) { left: 45%; animation-duration: 8.5s; font-size: 60px; }
+        .floating-hearts i:nth-child(8) { left: 75%; animation-duration: 13s; font-size: 25px; }
+        .floating-hearts i:nth-child(9) { left: 85%; animation-duration: 9.2s; font-size: 48px; }
+        .floating-hearts i:nth-child(10) { left: 5%; animation-duration: 14s; font-size: 38px; }
+
+        footer {
+            margin-top: 30px;
+            color: #a0485e;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية القلوب العائمة -->
+    <div class="floating-hearts">
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-heart"></i>
+    </div>
+
+    <div class="card">
+        <h1>عيد حب سعيد</h1>
+        <div class="arabic-name">❤️ لحبيبتي الغالية ❤️</div>
+
+        <!-- أيقونة قلب نابض -->
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <!-- رسالة الحب الأساسية -->
+        <div class="message" id="mainMessage">
+            <i class="fas fa-quote-right"></i>
+            <span id="messageText">كل سنة وأنتِ أجمل أيام عمري. أحبك.</span>
+            <i class="fas fa-quote-left"></i>
+        </div>
+
+        <!-- زر المفاجأة -->
+        <button class="btn-surprise" id="surpriseBtn">
+            <i class="fas fa-gift"></i> اضغطي للمفاجأة
+        </button>
+
+        <!-- صندوق المفاجأة المخفي -->
+        <div class="surprise-box" id="surpriseBox">
+            <i class="fas fa-heart"></i>
+            <p>✨ أنتِ نوري في هذه الحياة ✨</p>
+            <p>💖 كل لحظة معكِ هي عيد 💖</p>
+            <p>🌹 أحبكِ أكثر من أي شيء 🌹</p>
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <footer>
+            <i class="fas fa-infinity"></i> معكِ دائمًا <i class="fas fa-infinity"></i>
+        </footer>
+    </div>
+
+    <script>
+        // تفعيل زر المفاجأة
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseBox = document.getElementById('surpriseBox');
+        const mainMessage = document.getElementById('mainMessage');
+        const messageText = document.getElementById('messageText');
+
+        // رسائل بديلة عند الضغط (إضافة متعة)
+        const alternativeMessages = [
+            "قلبي ملك يديكِ وحدك.",
+            "أنتِ الحلم الجميل الذي لا ينتهي.",
+            "كل عام وأنتِ الحب كله.",
+            "أرى مستقبلي في عيونكِ.",
+            "أنتِ سر ابتسامتي."
+        ];
+
+        surpriseBtn.addEventListener('click', function() {
+            // إظهار صندوق المفاجأة بشكل رائع
+            surpriseBox.classList.toggle('show');
+
+            // تغيير رسالة الحب الأساسية كل مرة بشكل عشوائي عند الضغط
+            const randomIndex = Math.floor(Math.random() * alternativeMessages.length);
+            messageText.textContent = alternativeMessages[randomIndex];
+
+            // إضافة تأثير وامض بسيط للرسالة
+            mainMessage.style.transition = '0.3s';
+            mainMessage.style.backgroundColor = '#ffdbdb';
+            setTimeout(() => {
+                mainMessage.style.backgroundColor = '#ffffffc9';
+            }, 300);
+
+            // إذا كان الصندوق ظاهرًا، نقوم بتغيير نص الزر (اختياري)
+            if (surpriseBox.classList.contains('show')) {
+                surpriseBtn.innerHTML = '<i class="fas fa-heart-broken"></i> أخفي المفاجأة';
+            } else {
+                surpriseBtn.innerHTML = '<i class="fas fa-gift"></i> اضغطي للمفاجأة';
+            }
+        });
+
+        // كتابة رسالة ترحيب بتأثير آلي (typewriter) اختياري - بسيط
+        window.onload = function() {
+            const originalText = messageText.textContent;
+            // يمكن إضافة أي تأثير بدء تشغيل إذا أردت
+        };
+    </script>
+</body>
+</html>
